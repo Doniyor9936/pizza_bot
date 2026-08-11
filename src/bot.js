@@ -1,6 +1,8 @@
 // ```js
 const { Telegraf, Markup } = require("telegraf");
 const LocalSession = require("telegraf-session-local");
+const http = require("http");
+const PORT = process.env.PORT || 3000;
 
 const connectDB = require("./database/connect");
 const Pizza = require("./models/Pizza");
@@ -3129,19 +3131,26 @@ const start =
         try {
 
             await connectDB();
-
-
             console.log(
                 "✅ MongoDB muvaffaqiyatli ulandi"
             );
-
-
             await bot.launch();
-
-
             console.log(
                 "🍕 Lava Pizza bot ishga tushdi"
             );
+
+            // Render Web Service uchun HTTP server
+            http.createServer((req, res) => {
+                res.writeHead(200, {
+                    "Content-Type": "text/plain",
+                });
+
+                res.end("Lava Pizza Bot is running");
+            }).listen(PORT, () => {
+                console.log(
+                    `🌐 Server ${PORT} portda ishlayapti`
+                );
+            });
 
         } catch (error) {
 
