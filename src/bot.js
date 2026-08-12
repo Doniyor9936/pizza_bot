@@ -81,11 +81,6 @@ function calculateTotal(cart) {
 }
 
 
-function formatPrice(price) {
-
-    return Number(price).toLocaleString("uz-UZ");
-}
-
 
 // ==================================================
 // START
@@ -3124,51 +3119,39 @@ bot.catch(
 // ==================================================
 // DATABASE + BOT START
 // ==================================================
+const start = async () => {
+    try {
+        await connectDB();
 
-const start =
-    async () => {
+        console.log("✅ MongoDB muvaffaqiyatli ulandi");
 
-        try {
-
-            await connectDB();
-            console.log(
-                "✅ MongoDB muvaffaqiyatli ulandi"
-            );
-            await bot.launch();
-            console.log(
-                "🍕 Lava Pizza bot ishga tushdi"
-            );
-
-            // Render Web Service uchun HTTP server
-            http.createServer((req, res) => {
-                res.writeHead(200, {
-                    "Content-Type": "text/plain",
-                });
-
-                res.end("Lava Pizza Bot is running");
-            }).listen(PORT, () => {
-                console.log(
-                    `🌐 Server ${PORT} portda ishlayapti`
-                );
+        // Render Web Service portini DARHOL ochamiz
+        const server = http.createServer((req, res) => {
+            res.writeHead(200, {
+                "Content-Type": "text/plain",
             });
 
-        } catch (error) {
+            res.end("Lava Pizza Bot is running");
+        });
 
-            console.error(
+        server.listen(PORT, "0.0.0.0", () => {
+            console.log(`🌐 Server ${PORT} portda ishlayapti`);
+        });
 
-                "❌ Bot ishga tushishida xato:",
+        // Keyin Telegram botni ishga tushiramiz
+        await bot.launch();
 
-                error
+        console.log("🍕 Lava Pizza bot ishga tushdi");
 
-            );
+    } catch (error) {
+        console.error(
+            "❌ Bot ishga tushishida xato:",
+            error
+        );
 
-
-            process.exit(1);
-
-        }
-
-    };
-
+        process.exit(1);
+    }
+};
 
 start();
 
