@@ -3139,7 +3139,17 @@ const start = async () => {
         });
 
         // Keyin Telegram botni ishga tushiramiz
+        bot.use(async (ctx, next) => {
+            console.log("📩 UPDATE KELDI:", ctx.updateType);
+            console.log("💬 TEXT:", ctx.message?.text);
+            await next();
+        });
+
+        console.log("🚀 Polling boshlanmoqda...");
+
         await bot.launch();
+
+        console.log("✅ Polling ishlayapti");
 
         console.log("🍕 Lava Pizza bot ishga tushdi");
 
